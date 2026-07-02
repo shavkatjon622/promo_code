@@ -5,21 +5,25 @@ from brands.serializers import BrandSerializer
 
 
 class PromoCodeListSerializer(serializers.ModelSerializer):
-    """Lightweight - for the list view. Deliberately excludes `code`."""
     brand = BrandSerializer(read_only=True)
     category = CategorySerializer(read_only=True)
+    image = serializers.SerializerMethodField()
 
     class Meta:
         model = PromoCode
-        fields = [
-            'id', 'title', 'image', 'brand', 'category', 'expires_at',
-        ]
+        fields = ['id', 'title', 'image', 'brand', 'category', 'expires_at']
+
+    def get_image(self, obj):
+        request = self.context.get('request')
+        if obj.image and request:
+            return request.build_absolute_uri(obj.image.url)
+        return None
 
 
 class PromoCodeDetailSerializer(serializers.ModelSerializer):
-    """Full detail - includes the actual code, description, url."""
     brand = BrandSerializer(read_only=True)
     category = CategorySerializer(read_only=True)
+    image = serializers.SerializerMethodField()
 
     class Meta:
         model = PromoCode
@@ -27,6 +31,12 @@ class PromoCodeDetailSerializer(serializers.ModelSerializer):
             'id', 'title', 'code', 'description', 'image', 'url',
             'brand', 'category', 'expires_at', 'created_at',
         ]
+
+    def get_image(self, obj):
+        request = self.context.get('request')
+        if obj.image and request:
+            return request.build_absolute_uri(obj.image.url)
+        return None
 
 
 class PromoCodeAdminSerializer(serializers.ModelSerializer):
