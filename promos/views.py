@@ -12,10 +12,9 @@ from .serializers import (
 
 # promos/views.py
 class PromoCodeViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = PromoCode.objects.all()  # fallback for schema generation
     filter_backends = [DjangoFilterBackend, filters.SearchFilter]
     filterset_fields = ['category', 'brand']
-    search_fields = ['title', 'description']
+    search_fields = ['title', 'description', 'brand__name', 'category__name']
 
     def get_queryset(self):
         return PromoCode.objects.select_related('brand', 'category').filter(
