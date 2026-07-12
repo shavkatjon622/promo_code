@@ -1,3 +1,10 @@
-from django.shortcuts import render
+from rest_framework.generics import RetrieveAPIView
+from .models import SiteSettings
+from .serializers import SiteSettingsSerializer
 
-# Create your views here.
+
+class SiteSettingsView(RetrieveAPIView):
+    serializer_class = SiteSettingsSerializer
+
+    def get_object(self):
+        return SiteSettings.load()

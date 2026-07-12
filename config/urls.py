@@ -9,6 +9,7 @@ urlpatterns = [
     path('api/categories/', include('categories.urls')),
     path('api/brands/', include('brands.urls')),
     path('api/promos/', include('promos.urls')),
+    path('api/settings/', include('core.urls')),
 
     # API schema & Swagger docs
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
